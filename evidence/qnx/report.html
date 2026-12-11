@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinePulse — receiver timing comparison</title>
+<style>
+body{margin:0;background:#07111d;color:#ebf2f9;font:15px system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:2.8rem 1rem}h1{font-size:3.5rem;margin:.18em 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:#73d7d6}.badge{display:inline-block;background:#193248;padding:.5rem .7rem;border-radius:.5rem}
+section{background:#101f31;border:1px solid #284159;border-radius:1rem;margin:1rem 0;padding:1rem}
+svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{text-align:left;padding:.65rem;border-bottom:1px solid #284159}.scroll{overflow:auto}
+.a{color:#73d7d6}.b{color:#ffb46c}p{line-height:1.5} small{color:#c4d1dd}
+</style><main><div class="eyebrow">Line diagnostics | controlled receiver fault</div><h1>LinePulse</h1>
+<p class="badge">QNX pulse mode • CSV timing is not a hardware certification</p>
+<p>90 observed intervals per run. Period 20.00 ms. Alert threshold 8.00 ms.</p>
+<section><h2>Where the receiver fell behind</h2>
+<p><strong class="a">Baseline</strong> · <strong class="b">Injected stall</strong> · dotted threshold</p>
+<svg viewBox="0 0 900 273" role="img" aria-labelledby="plot">
+<title id="plot">Overlay of late arrival by scheduled time. Orange marks the injected receiver stall.</title>
+<path d="M56 32V234H860" fill="none" stroke="#7291a8"/>
+<line x1="56" y1="219.79" x2="860" y2="219.79" stroke="#d4e1eb" stroke-dasharray="5 5"/>
+<polyline points="64.55,232.47 73.11,232.63 81.66,232.49 90.21,232.64 98.77,232.65 107.32,232.64 115.87,232.70 124.43,232.69 132.98,232.60 141.53,232.66 150.09,232.59 158.64,232.57 167.19,232.57 175.74,232.57 184.30,232.64 192.85,232.63 201.40,232.62 209.96,232.68 218.51,232.59 227.06,232.53 235.62,232.63 244.17,232.53 252.72,232.62 261.28,232.56 269.83,232.55 278.38,232.58 286.94,232.55 295.49,232.66 304.04,232.58 312.60,232.49 321.15,223.92 329.70,232.63 338.26,232.51 346.81,232.53 355.36,232.66 363.91,232.60 372.47,232.41 381.02,232.63 389.57,232.57 398.13,232.59 406.68,232.52 415.23,230.92 423.79,232.53 432.34,232.60 440.89,232.47 449.45,232.47 458.00,232.53 466.55,232.57 475.11,232.65 483.66,232.64 492.21,232.43 500.77,232.59 509.32,232.54 517.87,232.64 526.43,232.59 534.98,232.65 543.53,232.68 552.09,232.59 560.64,232.70 569.19,232.53 577.74,232.60 586.30,232.71 594.85,232.64 603.40,232.65 611.96,232.60 620.51,232.61 629.06,232.63 637.62,232.69 646.17,232.66 654.72,232.60 663.28,232.61 671.83,232.61 680.38,232.64 688.94,232.63 697.49,232.60 706.04,232.60 714.60,232.64 723.15,232.67 731.70,232.67 740.26,232.66 748.81,232.67 757.36,232.61 765.91,232.60 774.47,232.51 783.02,232.58 791.57,232.55 800.13,232.57 808.68,232.62 817.23,232.58 825.79,232.63" fill="none" stroke="#73d7d6" stroke-width="2"/>
+<polyline points="64.55,232.28 73.11,232.24 81.66,232.34 90.21,232.27 98.77,232.40 107.32,232.34 115.87,232.33 124.43,231.52 132.98,231.70 141.53,232.34 150.09,232.32 158.64,232.40 167.19,231.97 175.74,232.10 184.30,232.17 192.85,232.19 201.40,232.32 209.96,232.32 218.51,232.30 227.06,232.34 235.62,232.34 244.17,232.25 252.72,232.29 261.28,232.29 269.83,232.31 278.38,232.31 286.94,232.28 295.49,232.32 304.04,232.34 312.60,232.32 321.15,60.79" fill="none" stroke="#ffb46c" stroke-width="2"/><polyline points="363.91,232.35 372.47,232.36 381.02,232.23 389.57,232.22 398.13,232.35 406.68,232.32 415.23,232.29 423.79,231.98 432.34,232.12 440.89,232.23 449.45,232.29 458.00,232.18 466.55,232.24 475.11,232.23 483.66,232.29 492.21,232.15 500.77,232.34 509.32,232.25 517.87,232.25 526.43,232.23 534.98,232.20 543.53,232.20 552.09,232.24 560.64,232.25 569.19,232.30 577.74,232.33 586.30,232.24 594.85,232.17 603.40,232.14 611.96,232.28 620.51,232.10 629.06,232.22 637.62,232.23 646.17,232.02 654.72,232.16 663.28,232.35 671.83,232.04 680.38,232.28 688.94,232.17 697.49,232.24 706.04,232.28 714.60,232.25 723.15,232.31 731.70,232.28 740.26,232.17 748.81,232.23 757.36,232.22 765.91,232.29 774.47,232.29 783.02,232.26 791.57,232.26 800.13,232.36 808.68,232.42 817.23,232.33 825.79,232.37 834.34,232.32 842.89,232.28 851.45,232.38 860.00,232.28" fill="none" stroke="#ffb46c" stroke-width="2"/>
+<circle cx="321.15" cy="60.79" r="5" fill="#ffc28b"/>
+<text x="57" y="23" fill="#d4e1eb" font-size="11">Lateness (ms) • top 109.18 ms</text>
+<text x="58" y="253" fill="#d4e1eb" font-size="11">Scheduled time from start → 1,880.00 ms</text>
+</svg>
+<p>Injected at scheduled slot 31. Receiver observed it 97.48 ms late;
+4 additional nominal slot(s) elapsed before the next timer was armed.</p>
+</section><section class="scroll"><h2>Compare the runs</h2><table><thead><tr><th>Run</th><th>P95 late</th>
+<th>Max late</th><th>Over threshold</th><th>Skipped slots</th><th>Recovery from stall deadline</th></tr></thead>
+<tbody><tr><th>Baseline</th><td>0.86 ms</td><td>5.67 ms</td><td>0</td><td>0</td><td>—</td></tr><tr><th>Stall</th><td>1.14 ms</td><td>97.48 ms</td><td>1</td><td>4</td><td>100.93 ms</td></tr></tbody></table>
+<p><small>Recovery is the first subsequent sample at or below threshold, measured from the scheduled deadline of the injected sample.
+Skipped slots are elapsed calendar positions on the monotonic schedule, not dropped OS messages.
+The stall is injected in the receiver; this is a timing diagnostic, not a benchmark or a certification.</small></p>
+</section></main></html>

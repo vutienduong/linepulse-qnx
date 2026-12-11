@@ -7,8 +7,8 @@ LinePulse is a small C timing collector with a reproducible two-run comparison. 
 ## Status and evidence
 
 - **Linux host proof:** strict C11 build, real wall-time monotonic captures, paired CSV, and an offline graph. They are stamped `host-posix` / **not QNX evidence**. No fabricated sample recordings are needed.
-- **QNX implementation:** compile-time branch uses the QNX native `SIGEV_PULSE` → `MsgReceivePulse` path on a QNX channel. **Not compiled or run on QNX in the delivery environment**. Native SDK, user-issued license, and QNX 8.0 guest image are still required.
-- Keep the QNX capture, SDK version, and video separate from Linux evidence. Do not submit a host chart as QNX output.
+- **Native QNX 8.0 proof:** built with SDP 8.0 (`qcc -Vgcc_ntox86_64`) and executed in a QEMU x86_64 guest. The collector used the QNX `SIGEV_PULSE` → `MsgReceivePulse` path. The baseline had no threshold breaches; the controlled stall yielded one observation 97.48 ms late and four skipped schedule positions.
+- See [native CSV captures and report](evidence/qnx/README.md). These measurements are from a VM, not production hardware.
 
 ## Try now on a POSIX host
 
@@ -55,3 +55,7 @@ Open `build/host-evidence/report.html` in a browser. The folder also has the bas
 The collector uses a one-shot absolute monotonic schedule: on QNX it arms the native timer, then receives its pulse from an IPC channel. On the stall run a bounded sleep deliberately delays this receiver once after arming, not the actual clock. Sampling captures actual time immediately after wake, preallocates rows, and writes CSV only after the timing loop. All timestamps are relative to start. Lateness is observed minus scheduled time; a positive late value above the configured threshold flags the row. If further nominal deadlines elapsed without an observation, they are recorded separately as skipped positions, not OS message drops. The sequence advances directly to the next unobserved future slot. Comparison reports P95, maximum, over-threshold observations, skipped slots and recovery from the injected deadline. The CSV is timing telemetry, not a measurement of industrial safety, PLC scheduling, or simulator performance.
 
 [QNX 8.0 timer API](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html) · [QNX pulse receive API](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceivepulse.html)
+
+## License
+
+[MIT](LICENSE) covers this repository's original project code and documentation. QNX SDP and its runtime are not distributed here and remain under their own terms.
